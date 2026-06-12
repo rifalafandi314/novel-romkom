@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Falling for My Neighbor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="site-title">Falling for My Neighbor</h1>
+            <div class="header-controls">
+                <button id="audioToggle" class="icon-button" aria-label="Audio controls" title="Audio">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 18V5l12-2v13"/>
+                        <circle cx="6" cy="18" r="3"/>
+                        <circle cx="18" cy="16" r="3"/>
+                    </svg>
+                </button>
+                <div class="volume-control" id="volumeControl">
+                    <input type="range" id="volumeSlider" min="0" max="100" value="30" aria-label="Volume">
+                    <span id="volumeValue">30%</span>
+                </div>
+                <button id="themeToggle" class="icon-button" aria-label="Toggle dark/light mode" title="Ubah tema">
+                    <svg class="icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                    <svg class="icon moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2 class="sidebar-title">Daftar Chapter</h2>
+                <button id="sidebarToggle" class="icon-button mobile-only" aria-label="Close sidebar">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <nav class="chapter-list" id="chapterList">
+                <!-- Chapters will be populated here -->
+            </nav>
+        </aside>
+
+        <!-- Reading Area -->
+        <section class="reading-area">
+            <!-- Chapter Navigation Top -->
+            <div class="chapter-nav top-nav">
+                <button id="prevChapter" class="nav-button" aria-label="Previous chapter">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                    <span>Sebelumnya</span>
+                </button>
+                <button id="chapterMenuButton" class="nav-button mobile-only" aria-label="Open chapter list">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                    <span>Chapter</span>
+                </button>
+                <button id="nextChapter" class="nav-button" aria-label="Next chapter">
+                    <span>Selanjutnya</span>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <!-- Chapter Content -->
+            <article class="chapter-content" id="chapterContent">
+                <div class="loading-state" id="loadingState">
+                    <div class="loading-spinner"></div>
+                    <p>Memuat chapter...</p>
+                </div>
+                <div class="error-state" id="errorState" style="display: none;">
+                    <p>Chapter tidak ditemukan</p>
+                </div>
+                <div class="chapter-text" id="chapterText" style="display: none;">
+                    <!-- Chapter text will be rendered here -->
+                </div>
+            </article>
+
+            <!-- Chapter Navigation Bottom -->
+            <div class="chapter-nav bottom-nav">
+                <button id="prevChapterBottom" class="nav-button" aria-label="Previous chapter">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                    <span>Sebelumnya</span>
+                </button>
+                <span class="chapter-indicator" id="chapterIndicator">Chapter 1</span>
+                <button id="nextChapterBottom" class="nav-button" aria-label="Next chapter">
+                    <span>Selanjutnya</span>
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"/>
+                    </svg>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Audio Element -->
+    <audio id="backgroundAudio" preload="auto" loop>
+        <source src="assets/lincolnprodmusicais-side-by-side-423497.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Overlay for mobile sidebar -->
+    <div class="overlay" id="overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
